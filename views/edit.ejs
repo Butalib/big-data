@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit a Book | Books Library</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="page-shell form-shell">
+      <a class="back-link" href="/">← Back to library</a>
+      <section class="form-card">
+        <p class="eyebrow">UPDATE YOUR COLLECTION</p>
+        <h1>Edit a book</h1>
+        <p class="subtitle">Make changes to this book's details.</p>
+
+        <form action="/edit/<%= book._id %>?_method=PUT" method="POST" class="book-form">
+          <label for="title">Book title <span class="required">*</span></label>
+          <input id="title" name="title" type="text" value="<%= book.title %>" required maxlength="200" />
+
+          <label for="author">Author <span class="required">*</span></label>
+          <input id="author" name="author" type="text" value="<%= book.author %>" required maxlength="120" />
+
+          <div class="form-row">
+            <div>
+              <label for="year">Publication year</label>
+              <input id="year" name="year" type="number" value="<%= book.year ?? '' %>" min="0" max="9999" />
+            </div>
+            <div>
+              <label for="price">Price ($)</label>
+              <input id="price" name="price" type="number" value="<%= book.price ?? '' %>" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a class="button button-secondary" href="/">Cancel</a>
+            <button class="button button-primary" type="submit">Update book</button>
+          </div>
+        </form>
+      </section>
+      <footer class="page-footer">Books Library <span>·</span> Made for your next great read</footer>
+    </main>
+  </body>
+</html>
